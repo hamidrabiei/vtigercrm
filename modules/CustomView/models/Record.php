@@ -188,6 +188,7 @@ class CustomView_Record_Model extends Vtiger_Base_Model {
 	 */
 	public function getRecordIds($skipRecords=false, $module= false) {
 		$db = PearDatabase::getInstance();
+		$params = [];
 		$cvId = $this->getId();
 		$moduleModel = $this->getModule();
 		$moduleName = $moduleModel->get('name');
