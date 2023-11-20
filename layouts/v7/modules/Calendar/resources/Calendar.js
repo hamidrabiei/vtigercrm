@@ -749,13 +749,9 @@ Vtiger.Class("Calendar_Calendar_Js", {
 		};
 		app.request.post({'data': params}).then(function (e, result) {
 			if (!e) {
-				if (result['success']) {
-					aDeferred.resolve(result);
-				} else {
-					aDeferred.reject(result);
-				}
+				aDeferred.resolve(result);
 			} else {
-				console.log("error : ", e);
+				aDeferred.reject(result);
 			}
 		});
 		return aDeferred.promise();
