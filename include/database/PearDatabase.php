@@ -383,13 +383,23 @@ class PearDatabase{
 	 * $input = array(10, 20, array(30, 40), array('key1' => '50', 'key2'=>array(60), 70));
 	 * returns array(10, 20, 30, 40, 50, 60, 70);
 	 */
-	function flatten_array($input, $output=null) {
-		if($input == null) return null;
-		if($output == null) $output = array();
-		foreach($input as $value) {
-			if(is_array($value)) {
+	function flatten_array($input, $output = null) {
+		if ($input == null) {
+			return null;
+		}
+		if ($output == null) {
+			$output = array();
+		}
+		foreach ($input as $value) {
+			if (is_array($value)) {
+				if (!is_array($output)) {
+					$output = array();
+				}
 				$output = $this->flatten_array($value, $output);
 			} else {
+				if (!is_array($output)) {
+					$output = array();
+				}
 				array_push($output, $value);
 			}
 		}
