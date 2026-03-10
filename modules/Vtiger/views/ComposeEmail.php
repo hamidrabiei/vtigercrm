@@ -303,9 +303,12 @@ class Vtiger_ComposeEmail_View extends Vtiger_Footer_View {
 			}
 		}
 
-        $searchParams = $request->get('search_params');
-		if(empty($searchParams) && !is_array($searchParams)){
+		$searchParams = $request->get('search_params');
+		if(empty($searchParams)){
 			$searchParams = array();
+		}
+		if(!is_array($searchParams)){
+			$searchParams = array($searchParams);
 		}
         $searchAndTagParams = array_merge($searchParams, $tagParams);
 		$sourceRecord = $request->get('sourceRecord');
